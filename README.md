@@ -58,6 +58,7 @@ route.group(|r| {
     })
 });
 ```
+[[ Route real project sample ]](<https://github.com/4xmen/persian-json-placeholder/blob/master/app/src/routes/api.rs#L13>)
 
 ### Migration sample
 
@@ -70,6 +71,7 @@ schema.create("todos", |table| {
     table.soft_delete();
 });
 ```
+[[  Migration real project sample ]](<https://github.com/4xmen/persian-json-placeholder/blob/master/database/src/migrations/m_2026_11_16_140105_product_create.rs>)
 
 ### Validator sample
 
@@ -116,11 +118,13 @@ struct FullRoleCoverage {
 }
 ```
 
+[[ Validator real project sample ]](<https://github.com/4xmen/persian-json-placeholder/blob/master/app/src/http/controllers/product_controller.rs#L167>)
+
 > Note:
 > Validation rules are validated at compile time.
 > Approaches that relied on runtime rule parsing were intentionally excluded to preserve Rust's compile-time guarantees.
 
-### Factory sample
+### Factory & Seeder sample 
 
 ```rust
 #[derive(Debug, Pawn)]
@@ -151,6 +155,8 @@ let admin = UserFactory::factory().state(|u| {
 .create();
 ```
 
+[[ Factory real project sample ]](<https://github.com/4xmen/persian-json-placeholder/blob/master/database/src/factories/user_factory.rs>) [[ Seeder real project sample ]](<https://github.com/4xmen/persian-json-placeholder/blob/master/database/src/seeders/user_seeder.rs>)
+
 ### API resource sample:
 ```rust
 pub struct Todo {
@@ -167,20 +173,18 @@ resource! {
         title,
         done,
         created_at,
-        url = resource_url(this.id)
+        url = route!("todos.show", id).unwrap_or_default()
     }
-}
-
-fn resource_url(id: PKeyType) -> String {
-    route!("todos.show", id).unwrap_or_default()
 }
 
 Json(TodoResource::from(todo))
 Json(TodoResource::collection(todos))
 ```
 
+[[  Resource real project sample ]](<https://github.com/4xmen/persian-json-placeholder/blob/master/app/src/models/product.rs>)
+
 Note:
-> We invite you to review the progress development has made so far and our intended destination here: **[Developing Roadmap](docs/ROADMAP.md)**.
+> There’s more to the story than the progress so far. Explore this page to see how it all comes together and what’s next. **[Developing Roadmap](docs/ROADMAP.md)**.
 ---
 
 ## Philosophy
