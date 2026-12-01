@@ -18,10 +18,10 @@ pub async fn error_pages_middleware(
 
     let status = response.status();
 
-    // // Only handle error status codes
-    // if status.is_success() || status.is_redirection() {
-    //     return response;
-    // }
+    // Only handle error status codes
+    if status.is_success() || status.is_redirection() {
+        return response;
+    }
 
     // -------------------------------------------------------
     // Important: If the response is already JSON → leave it alone
